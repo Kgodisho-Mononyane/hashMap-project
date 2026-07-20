@@ -1,25 +1,57 @@
+//we will only handle keys of type string.
 export class HashMap {
     constructor() {
-
+        this.table = new Array(size);
+        this.size = 0;
+        this.loadFactor = 0.75;
+        this.capacity = 16;
     }
 
     hash(key) {
-        // hash(key) takes a key and produces a 
-        // hash code with it.
         let hashCode = 0;
 
         const primeNumber = 31;
         for (let i = 0; i < key.length; i++) {
-            hashCode = primeNumber * hashCode + key.charCodeAt(i)
+            hashCode = primeNumber * hashCode + key.charCodeAt(i) % this.capacity;
         }
         return hashCode;
+        /*
+        One way to avoid this issue is to apply the modulo % 
+        operator on each iteration instead of outside the 
+        loop at the end.
+
+        for this project, we will only handle keys of type 
+        string.
+        */
     }
 
     set(key, value) {
-
+        /*
+        If a key already exists, then the old value is 
+        overwritten, and we can say that we update the 
+        key’s value (e.g. Carlos is our key but it is called 
+        twice: once with value I am the old value., and once 
+        with value I am the new value.. Following this logic, 
+        Carlos should contain only the latter value).
+        */
+        const index = this.hash(key);
+        const bucket = this.table[index];
+        if (!bucket) {
+            this.table[index] = [[key, value]];
+        } else {
+            const sameKeyItem = bucket.find(item => item[0] === key)
+            if (sameKeyItem) {
+                sameKeyItem[1] = value;
+            } else {
+                bucket.push([key, value])
+            }
+        }
     }
 
     get(key) {
+        if (!key) {
+            return null;
+        }
         // get(key) takes one argument as a key and 
         // returns the value that is assigned to 
         // this key. If a key is not found, return null.
@@ -39,6 +71,7 @@ export class HashMap {
     }
 
     length() {
+        return this.size;
         // length() returns the number of stored keys in the 
         // hash map.
     }
@@ -61,4 +94,23 @@ export class HashMap {
         // value pair. Example: [[firstKey, firstValue], 
         // [secondKey, secondValue]]
     }
+
+    /*
+    Remember that a hash map does not preserve insertion 
+    order when you are retrieving your hash map’s data. 
+    It is normal and expected for keys and values to 
+    appear out of the order you inserted them in.
+    */
 }
+
+
+/*
+Use the following snippet whenever you access a bucket through 
+an index. We want to throw an error if we try to access an 
+out-of-bounds index:
+
+if (index < 0 || index >= buckets.length) {
+  throw new Error("Trying to access index out of bounds");
+}
+
+*/
