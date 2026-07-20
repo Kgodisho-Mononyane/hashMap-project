@@ -15,6 +15,8 @@ test.set('jacket', 'blue')
 test.set('kite', 'pink')
 test.set('lion', 'golden')
 
+test.test2
+
 /*
 Now with a full hash map, try overwriting a few 
 nodes using set(key, value). This should only overwrite 

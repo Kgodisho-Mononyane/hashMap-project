@@ -25,6 +25,12 @@ export class HashMap {
         */
     }
 
+    /*
+    test2() {
+        console.log("This works")
+    }
+    */
+
     set(key, value) {
         /*
         If a key already exists, then the old value is 
