@@ -14,3 +14,33 @@ test.set('ice cream', 'white')
 test.set('jacket', 'blue')
 test.set('kite', 'pink')
 test.set('lion', 'golden')
+
+/*
+Now with a full hash map, try overwriting a few 
+nodes using set(key, value). This should only overwrite 
+the existing values of your nodes and not add new ones, 
+so length() should still return the same value and capacity 
+should remain the same.
+*/
+
+//test.set('moon', 'silver')
+
+/*
+If you have implemented your hash map correctly, the load 
+levels of your expanded hash map should drop well below your 
+load factor, and the entries should be spread evenly among 
+the expanded buckets.
+*/
+
+/*
+With your new hash map, try overwriting a few nodes using 
+set(key, value). Again, this should only overwrite existing 
+values of your nodes.
+*/
+
+/*
+Test the other methods of your hash map, such as get(key), 
+has(key), remove(key), length(), clear(), keys(), values(), 
+and entries(), to check if they are still working as expected 
+after expanding your hash map.
+*/
