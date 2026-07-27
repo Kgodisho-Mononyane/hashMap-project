@@ -1,4 +1,4 @@
-import { HashMap } from "./hashMap";
+import { HashMap } from "./hashMap.js";
 
 const test = new HashMap();
 
@@ -15,7 +15,7 @@ test.set('jacket', 'blue')
 test.set('kite', 'pink')
 test.set('lion', 'golden')
 
-test.test2
+test.practice()
 
 /*
 Now with a full hash map, try overwriting a few 

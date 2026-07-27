@@ -1,6 +1,6 @@
 //we will only handle keys of type string.
 export class HashMap {
-    constructor() {
+    constructor(size) {
         this.table = new Array(size);
         this.size = 0;
         this.loadFactor = 0.75;
@@ -24,12 +24,6 @@ export class HashMap {
         string.
         */
     }
-
-    /*
-    test2() {
-        console.log("This works")
-    }
-    */
 
     set(key, value) {
         /*
@@ -74,6 +68,15 @@ export class HashMap {
         // given key is in the hash map, it should remove 
         // the entry with that key and return true. If the 
         // key isn’t in the hash map, it should return false.
+        const index = this.hash(key);
+        const bucket = this.table[index];
+        if (bucket) {
+            const sameKeyItem = bucket.find(item => item[0] === key)
+            if (sameKeyItem) {
+                bucket.splice(bucket.indexOf(sameKeyItem), 1);
+            }
+        }
+        return false;
     }
 
     length() {
