@@ -2,7 +2,7 @@
 export class HashMap {
     constructor(size) {
         this.table = new Array(size);
-        this.size = 0;
+        this.size = 0; //should it be 0 or size?
         this.loadFactor = 0.75;
         this.capacity = 16;
     }
@@ -49,12 +49,23 @@ export class HashMap {
     }
 
     get(key) {
-        if (!key) {
-            return null;
-        }
         // get(key) takes one argument as a key and 
         // returns the value that is assigned to 
         // this key. If a key is not found, return null.
+        const index = this.hash(key);
+        const bucket = this.table[index];
+        if (bucket) {
+            const sameKeyItem = bucket.find(item => item[0] === key)
+            if (sameKeyItem) {
+                return sameKeyItem[1];
+            }
+        }
+        return undefined;
+        /*
+        if (!key) {
+            return null;
+        }
+        */
     }
 
     has(key) {
