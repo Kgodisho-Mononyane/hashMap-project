@@ -87,7 +87,7 @@ export class HashMap {
                 bucket.splice(bucket.indexOf(sameKeyItem), 1);
             }
         }
-        return false;
+        //return false;
     }
 
     length() {
@@ -113,6 +113,13 @@ export class HashMap {
         // entries() returns an array that contains each key, 
         // value pair. Example: [[firstKey, firstValue], 
         // [secondKey, secondValue]]
+        let arr = [];
+        for (let i = 0; i < this.table.length; i++) {
+            if (this.table[i]) {
+                arr.push(this.table[i])
+            }
+        }
+        return arr;
     }
 
     /*
