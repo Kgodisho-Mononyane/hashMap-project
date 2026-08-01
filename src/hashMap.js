@@ -31,34 +31,20 @@ export class HashMap {
             }
         }
     }
+
+    get(key) {
+        const index = this.hash(key);
+        const bucket = this.table[index];
+
+        if (!bucket) {
+            return null;
+        } else {
+            return this.table[index][1]
+        }
+    }
 }
 
 /*
-    FUNCTION set(key, value)
-            } else {
-                bucket.push([key, value])
-            }
-        }
-    ENDFUNCTION
-
-    FUNCTION get(key)
-        // get(key) takes one argument as a key and 
-        // returns the value that is assigned to 
-        // this key. If a key is not found, return null.
-        const index = this.hash(key);
-        const bucket = this.table[index];
-        if (bucket) {
-            const sameKeyItem = bucket.find(item => item[0] === key)
-            if (sameKeyItem) {
-                return sameKeyItem[1];
-            }
-        }
-        return undefined;
-        if (!key) {
-            return null;
-        }
-    ENDFUNCTION
-
     FUNCTION has(key)
         // has(key) takes a key as an argument and returns 
         // true or false based on whether or not the key is 
