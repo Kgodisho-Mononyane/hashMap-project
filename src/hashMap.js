@@ -28,7 +28,7 @@ export class HashMap {
                 sameKeyItem[1] = value;
             } else {
                 bucket.push([key, value])
-                this.size++;
+                ++this.size;
             }
         }
     }
@@ -54,20 +54,8 @@ export class HashMap {
             return true;
         }
     }
-}
 
-/*
-    FUNCTION has(key)
-        // has(key) takes a key as an argument and returns 
-        // true or false based on whether or not the key is 
-        // in the hash map.
-    ENDFUNCTION
-
-    FUNCTION remove(key)
-        // remove(key) takes a key as an argument. If the 
-        // given key is in the hash map, it should remove 
-        // the entry with that key and return true. If the 
-        // key isn’t in the hash map, it should return false.
+    remove(key) {
         const index = this.hash(key);
         const bucket = this.table[index];
         if (bucket) {
@@ -75,7 +63,24 @@ export class HashMap {
             if (sameKeyItem) {
                 bucket.splice(bucket.indexOf(sameKeyItem), 1);
             }
+        } else {
+            return false;
         }
+    }
+
+    length() {
+        return this.size;
+    }
+}
+
+/*
+
+    FUNCTION remove(key)
+        //If the 
+        // given key is in the hash map, it should remove 
+        // the entry with that key and return true. If the 
+        // key isn’t in the hash map, it should return false.
+        
         //return false;
     ENDFUNCTION
 
