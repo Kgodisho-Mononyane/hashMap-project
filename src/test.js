@@ -15,8 +15,8 @@ test.set('jacket', 'blue');
 test.set("Kgodisho", "Mononyane");
 test.set('lion', 'golden');
 
-console.log(test)
-//console.log(test.get("hat"))
+//console.log(test)
+console.log(test.has("lion"))
 /*
 //test the length and capacity
 test.length()

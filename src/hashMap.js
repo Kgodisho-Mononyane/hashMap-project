@@ -28,6 +28,7 @@ export class HashMap {
                 sameKeyItem[1] = value;
             } else {
                 bucket.push([key, value])
+                this.size++;
             }
         }
     }
@@ -40,6 +41,17 @@ export class HashMap {
             return null;
         } else {
             return this.table[index][1]
+        }
+    }
+
+    has(key) {
+        const index = this.hash(key);
+        const bucket = this.table[index];
+
+        if (!bucket) {
+            return false;
+        } else {
+            return true;
         }
     }
 }
