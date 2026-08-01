@@ -7,19 +7,13 @@ EXPORT CLASS HashMap
         SET this.capacity to 16;
 
     FUNCTION hash(key)
-        // One way to avoid this issue is to apply the modulo % 
-        // operator on each iteration instead of outside the 
-        // loop at the end.
-        // for this project, we will only handle keys of type 
-        // string.
-        hash(key) {
-        let hashCode = 0;
+        SET hashCode to 0;
+        SET primeNumber to 31;
 
-        const primeNumber = 31;
-        for (let i = 0; i < key.length; i++) {
-            hashCode = primeNumber * hashCode + key.charCodeAt(i) % this.capacity;
-        }
-        return hashCode;
+        FOR let i = 0; i < key.length; i++
+            hashCode = (primeNumber * hashCode + key.charCodeAt(i)) % this.capacity 
+        
+        RETURN hashCode;
     ENDFUNCTION
 
     FUNCTION set(key, value)
@@ -98,6 +92,7 @@ EXPORT CLASS HashMap
         // keys inside the hash map.
         SET arr to []
         SET buckets to table[]
+
         FOR i = 0; i < buckets.length; i++
             GET all the keys
             PUSH keys into arr
@@ -112,13 +107,10 @@ EXPORT CLASS HashMap
     ENDFUNCTION
 
     FUNCTION entries()
-        // entries() returns an array that contains each key, 
-        // value pair. Example: [[firstKey, firstValue], 
-        // [secondKey, secondValue]]
-        SET arr to []
-        FOR let i = 0; i < table.length; i++
+        SET arr to [];
+        FOR let i = 0; i < this.table.length; i++
             IF this.table[i] THEN
-                arr.push(this.table(i))
+                arr.push(this.table[i])
             ENDIF    
         ENDFOR
         RETURN arr
