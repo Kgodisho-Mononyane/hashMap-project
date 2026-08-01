@@ -1,11 +1,23 @@
-/*
-EXPORT CLASS HashMap
-    SET constructor(size)
-        SET this.table to new Array(size)
-        SET this.size to 0/size
-        SET this.loadFactor to 0.75
-        SET this.capacity to 16;
+export class HashMap {
+    constructor(size) {
+        this.table = new Array(size);
+        this.size = 0;
+        this.loadFactor = 0.75;
+        this.capacity = 16;
+    }
 
+    hash(key) {
+        let hashCode = 0;
+        const primeNumber = 31;
+
+        for (let i = 0; i < key.length; i++) {
+            hashCode = (primeNumber * hashCode + key.charCodeAt(i)) % this.capacity
+        }
+        return hashCode;
+    }
+}
+
+/*
     FUNCTION hash(key)
         SET hashCode to 0;
         SET primeNumber to 31;

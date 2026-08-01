@@ -1,7 +1,11 @@
-/*
-IMPORT {HashMap} from "./hashMap.js"
+import {HashMap} from "./hashMap.js";
 
-SET test to new HashMap()
+let test = new HashMap();
+
+console.log(test.hash("Mononyane"))
+
+/*
+
 
 test.set('apple', 'red')
 test.set('banana', 'yellow')
