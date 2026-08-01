@@ -78,13 +78,12 @@ EXPORT CLASS HashMap
     ENDFUNCTION
 
     FUNCTION length()
-        // length() returns the number of stored keys in the 
-        // hash map.
         RETURN this.size;
     ENDFUNCTION
 
     FUNCTION clear()
-        // clear() removes all entries in the hash map.
+        Set bucket to this.table
+        bucket.splice(0,bucket.length)
     ENDFUNCTION
     
     FUNCTION keys()
