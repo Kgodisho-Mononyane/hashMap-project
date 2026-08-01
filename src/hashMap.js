@@ -1,4 +1,44 @@
 //we will only handle keys of type string.
+/*
+EXPORT CLASS HashMap
+    SET constructor(size)
+        SET this.table to new Array(size)
+        SET this.size to 0
+        SET this.loadFactor to 0.75
+        SET this.capacity to 16;
+
+    FUNCTION hash(key)
+    ENDFUNCTION
+
+    FUNCTION set(key, value)
+    ENDFUNCTION
+
+    FUNCTION get(key)
+    ENDFUNCTION
+
+    FUNCTION has(key)
+    ENDFUNCTION
+
+    FUNCTION remove(key)
+    ENDFUNCTION
+
+    FUNCTION length()
+        return this.size;
+    ENDFUNCTION
+
+    FUNCTION keys()
+    ENDFUNCTION
+
+    FUNCTION values()
+    ENDFUNCTION
+
+    FUNCTION entries()
+    ENDFUNCTION
+ENDCLASS
+*/
+
+
+/*
 export class HashMap {
     constructor(size) {
         this.table = new Array(size);
@@ -15,15 +55,15 @@ export class HashMap {
             hashCode = primeNumber * hashCode + key.charCodeAt(i) % this.capacity;
         }
         return hashCode;
-        /*
+        
         One way to avoid this issue is to apply the modulo % 
         operator on each iteration instead of outside the 
         loop at the end.
 
         for this project, we will only handle keys of type 
         string.
-        */
-    }
+        
+    
 
     set(key, value) {
         /*
@@ -33,7 +73,7 @@ export class HashMap {
         twice: once with value I am the old value., and once 
         with value I am the new value.. Following this logic, 
         Carlos should contain only the latter value).
-        */
+        
         const index = this.hash(key);
         const bucket = this.table[index];
         if (!bucket) {
@@ -61,11 +101,10 @@ export class HashMap {
             }
         }
         return undefined;
-        /*
         if (!key) {
             return null;
         }
-        */
+        
     }
 
     has(key) {
@@ -122,16 +161,14 @@ export class HashMap {
         return arr;
     }
 
-    /*
+    
     Remember that a hash map does not preserve insertion 
     order when you are retrieving your hash map’s data. 
     It is normal and expected for keys and values to 
     appear out of the order you inserted them in.
-    */
 }
 
 
-/*
 Use the following snippet whenever you access a bucket through 
 an index. We want to throw an error if we try to access an 
 out-of-bounds index:

@@ -1,6 +1,7 @@
-import { HashMap } from "./hashMap.js";
+/*
+IMPORT {HashMap} from "./hashMap.js"
 
-const test = new HashMap();
+SET test to new HashMap()
 
 test.set('apple', 'red')
 test.set('banana', 'yellow')
@@ -15,34 +16,49 @@ test.set('jacket', 'blue')
 test.set('kite', 'pink')
 test.set('lion', 'golden')
 
-test.practice()
+//test the length and capacity
+test.length()
+console.log(test.this.capacity)
 
-/*
-Now with a full hash map, try overwriting a few 
-nodes using set(key, value). This should only overwrite 
-the existing values of your nodes and not add new ones, 
-so length() should still return the same value and capacity 
-should remain the same.
+// If you have implemented your hash map correctly, the load 
+// levels of your expanded hash map should drop well below your 
+// load factor, and the entries should be spread evenly among 
+// the expanded buckets.
+
+//overwriting previous sets
+test.set('jacket', 'magenta')
+test.set('kite', 'turquoise')
+test.set('ice cream', 'cream')
+
+//test length and capacity again. it should be the same
+test.length()
+console.log(test.this.capacity)
+
+//Final key that overwrites load factor
+test.set('moon', 'silver')
+
+//test load levels 
+console.log()
+
+//Other tests
+console.log(test.get("dog"));
+console.log(test.has("jacket"));
+console.log(test.has("Fourways"));
+test.remove("kite")
+console.log(test.keys())
+console.log(test.values())
+console.log(test.entries())
+test.clear();
+
 */
 
-//test.set('moon', 'silver')
 
-/*
-If you have implemented your hash map correctly, the load 
-levels of your expanded hash map should drop well below your 
-load factor, and the entries should be spread evenly among 
-the expanded buckets.
-*/
 
-/*
-With your new hash map, try overwriting a few nodes using 
-set(key, value). Again, this should only overwrite existing 
-values of your nodes.
-*/
 
-/*
-Test the other methods of your hash map, such as get(key), 
-has(key), remove(key), length(), clear(), keys(), values(), 
-and entries(), to check if they are still working as expected 
-after expanding your hash map.
-*/
+
+
+
+
+
+
+
