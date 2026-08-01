@@ -49,7 +49,6 @@ console.log(test.keys())
 console.log(test.values())
 console.log(test.entries())
 test.clear();
-
 */
 
 
