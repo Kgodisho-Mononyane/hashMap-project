@@ -2,11 +2,6 @@ import {HashMap} from "./hashMap.js";
 
 let test = new HashMap();
 
-console.log(test.hash("Mononyane"))
-
-/*
-
-
 test.set('apple', 'red')
 test.set('banana', 'yellow')
 test.set('carrot', 'orange')
@@ -20,6 +15,8 @@ test.set('jacket', 'blue')
 test.set('kite', 'pink')
 test.set('lion', 'golden')
 
+console.log(test)
+/*
 //test the length and capacity
 test.length()
 console.log(test.this.capacity)
