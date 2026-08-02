@@ -33,10 +33,12 @@ export class HashMap {
                 sameKeyItem[1] = value;
             } else {
                 this.size++;
-                bucket.push([key, value])
+                this.table[index].push([key, value]);
             }
         } else {
-            this.table[index] = [key, value];
+            this.table[index] = [];
+            this.table[index].push([key, value]);
+            this.size++;
         }
     }
     
