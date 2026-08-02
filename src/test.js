@@ -7,10 +7,11 @@ test.set('banana', 'yellow');
 test.set('carrot', 'orange');
 test.set('dog', 'brown');
 test.set('elephant', 'gray');
+test.set('Kgodisho', 'Mononyane')
 
 
 //console.log(test)
-console.log(test.keys())
+console.log(test.values())
 /*
 //test the length and capacity
 test.length()

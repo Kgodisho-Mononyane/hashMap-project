@@ -86,25 +86,18 @@ export class HashMap {
         }
         return arr;
     }
+
+    values() {
+        let arr = [];
+        const buckets = this.table.filter(n => n);
+        for (let elem of buckets) {
+            arr.push(elem[1])
+        }
+        return arr;
+    }
 }
 
 /*
-    
-    FUNCTION keys()
-        SET buckets to table[]
-
-        FOR i = 0; i < buckets.length; i++
-            GET all the keys
-            PUSH keys into arr
-        ENDFOR
-        RETURN arr
-    ENDFUNCTION
-
-    FUNCTION values()
-        // values() returns an array containing all the values.
-        Set arr to []
-        FOR
-    ENDFUNCTION
 
     FUNCTION entries()
         SET arr to [];
