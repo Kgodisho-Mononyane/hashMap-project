@@ -11,7 +11,7 @@ test.set('Kgodisho', 'Mononyane')
 
 
 //console.log(test)
-console.log(test.values())
+console.log(test.entries())
 /*
 //test the length and capacity
 test.length()

@@ -95,18 +95,15 @@ export class HashMap {
         }
         return arr;
     }
-}
 
-/*
+    entries() {
+        let arr = [];
 
-    FUNCTION entries()
-        SET arr to [];
-        FOR let i = 0; i < this.table.length; i++
-            IF this.table[i] THEN
+        for (let i = 0; i < this.table.length; i++) {
+            if (this.table[i]) {
                 arr.push(this.table[i])
-            ENDIF    
-        ENDFOR
-        RETURN arr
-    ENDFUNCTION
-ENDCLASS
-*/
+            }
+        }
+        return arr;
+    }
+}
