@@ -70,6 +70,11 @@ export class HashMap {
     }
 
     length() {
+        const buckets = this.table.filter(n => n);
+        for (let elem of buckets) {
+            this.size++
+            
+        }
         return this.size;
     }
 

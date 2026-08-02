@@ -15,14 +15,9 @@ test.set('jacket', 'blue')
 test.set('kite', 'pink')
 test.set('lion', 'golden')
 
-test.clear()
-test.set('kite', 'pink')
-test.set('jacket', 'blue')
-test.set('grape', 'purple')
-
 
 //console.log(test)
-console.log(test.entries())
+console.log(test.length())
 /*
 //test the length and capacity
 test.length()
