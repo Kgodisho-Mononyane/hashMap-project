@@ -10,7 +10,7 @@ test.set('elephant', 'gray');
 
 
 //console.log(test)
-console.log(test);
+console.log(test.keys())
 /*
 //test the length and capacity
 test.length()

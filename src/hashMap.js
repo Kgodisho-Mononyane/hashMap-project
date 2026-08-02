@@ -77,19 +77,20 @@ export class HashMap {
         const bucket = this.table;
         bucket.splice(0, bucket.length);
     }
+
+    keys() {
+        let arr = [];
+        const buckets = this.table.filter(n => n);
+        for (let elem of buckets) {
+            arr.push(elem[0])
+        }
+        return arr;
+    }
 }
 
 /*
-
-    FUNCTION clear()
-        Set bucket to this.table
-        bucket.splice(0,bucket.length)
-    ENDFUNCTION
     
     FUNCTION keys()
-        // keys() returns an array containing all the 
-        // keys inside the hash map.
-        SET arr to []
         SET buckets to table[]
 
         FOR i = 0; i < buckets.length; i++
