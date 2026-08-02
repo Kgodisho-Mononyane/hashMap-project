@@ -16,8 +16,7 @@ test.set('kite', 'pink')
 test.set('lion', 'golden')
 
 
-//console.log(test)
-console.log(test.length())
+console.log(test)
 /*
 //test the length and capacity
 test.length()

@@ -6,36 +6,43 @@ export class HashMap {
         this.size = 0;
     }
 
-    hash(key) {
+    _hash(key) {
         let hashCode = 0;
         const primeNumber = 31;
 
         for (let i = 0; i < key.length; i++) {
-            hashCode = primeNumber * hashCode + key.charCodeAt(i) 
+            hashCode = (hashCode * primeNumber + key.charCodeAt(i)) % this.table.length;
         }
-        return hashCode % this.table.length;
+        return hashCode;
+    }
+
+    testing() {
+        console.log(typeof(this.table[0]))
     }
 
     set(key, value) {
-        const index = this.hash(key);
+    //pushes new array into established key value pair instead of creating a new one
+    // is [key1, value1, [key2, value2]]
+    //should be [[key1, value 1], [key2, value2]]
+        const index = this._hash(key);
         const bucket = this.table[index];
 
-        if (!bucket) {
-            this.table[index] = [key, value];
-            this.size++;
-        } else {
-            const sameKeyItem = bucket.find(item => item[0] === key)
+        if (bucket) {
+            const sameKeyItem = bucket.find(item => item[0] === key);
             if (sameKeyItem) {
                 sameKeyItem[1] = value;
             } else {
                 this.size++;
                 bucket.push([key, value])
             }
+        } else {
+            this.table[index] = [key, value];
         }
     }
+    
 
     get(key) {
-        const index = this.hash(key);
+        const index = this._hash(key);
         const bucket = this.table[index];
 
         if (!bucket) {
@@ -46,7 +53,7 @@ export class HashMap {
     }
 
     has(key) {
-        const index = this.hash(key);
+        const index = this._hash(key);
         const bucket = this.table[index];
 
         if (!bucket) {
@@ -57,8 +64,9 @@ export class HashMap {
     }
 
     remove(key) {
-        const index = this.hash(key);
+        const index = this._hash(key);
         const bucket = this.table[index];
+        
         if (bucket) {
             const sameKeyItem = bucket.find(item => item[0] === key)
             if (sameKeyItem) {
@@ -111,3 +119,5 @@ export class HashMap {
         return arr;
     }
 }
+
+console.log("test")
