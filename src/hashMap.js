@@ -74,8 +74,7 @@ export class HashMap {
     }
 
     clear() {
-        const bucket = this.table;
-        bucket.splice(0, bucket.length);
+        this.table = new Array()
     }
 
     keys() {
