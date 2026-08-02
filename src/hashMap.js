@@ -1,9 +1,9 @@
 export class HashMap {
-    constructor(size) {
-        this.table = new Array(size);
-        this.size = 0;
-        this.loadFactor = 0.75;
+    constructor() {
         this.capacity = 16;
+        this.loadFactor = 0.75;
+        this.table = new Array(this.capacity);
+        this.size = 0;
     }
 
     hash(key) {
@@ -11,9 +11,9 @@ export class HashMap {
         const primeNumber = 31;
 
         for (let i = 0; i < key.length; i++) {
-            hashCode = (primeNumber * hashCode + key.charCodeAt(i)) % this.capacity
+            hashCode = primeNumber * hashCode + key.charCodeAt(i) 
         }
-        return hashCode;
+        return hashCode % this.table.length;
     }
 
     set(key, value) {
@@ -72,8 +72,7 @@ export class HashMap {
     length() {
         const buckets = this.table.filter(n => n);
         for (let elem of buckets) {
-            this.size++
-            
+            this.size++            
         }
         return this.size;
     }
