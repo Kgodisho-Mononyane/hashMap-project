@@ -21,7 +21,8 @@ export class HashMap {
         const bucket = this.table[index];
 
         if (!bucket) {
-            this.table[index] = [key, value]; //orig [[key,value]]
+            this.table[index] = [key, value];
+            this.size++;
         } else {
             const sameKeyItem = bucket.find(item => item[0] === key)
             if (sameKeyItem) {
@@ -70,10 +71,10 @@ export class HashMap {
     }
 
     length() {
-        const buckets = this.table.filter(n => n);
-        for (let elem of buckets) {
-            this.size++            
-        }
+        // const buckets = this.table.filter(n => n);
+        // for (let elem of buckets) {
+        //     this.size++            
+        // }
         return this.size;
     }
 
