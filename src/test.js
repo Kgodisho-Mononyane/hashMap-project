@@ -25,7 +25,7 @@ console.log(test.this.capacity)
 // If you have implemented your hash map correctly, the load 
 // levels of your expanded hash map should drop well below your 
 // load factor, and the entries should be spread evenly among 
-// the expanded buckets.
+// the expanded bucket.
 
 //overwriting previous sets
 test.set('jacket', 'magenta')

@@ -27,7 +27,7 @@ export class HashMap {
         const index = this._hash(key);
         const bucket = this.table[index];
 
-        if (index < 0 || index >= buckets.length) {
+        if (index < 0 || index >= bucket.length) {
             throw new Error("Trying to access index out of bounds");
         }
 
@@ -51,7 +51,7 @@ export class HashMap {
         const index = this._hash(key);
         const bucket = this.table[index];
 
-        if (index < 0 || index >= buckets.length) {
+        if (index < 0 || index >= bucket.length) {
             throw new Error("Trying to access index out of bounds");
         }
 
@@ -66,7 +66,7 @@ export class HashMap {
         const index = this._hash(key);
         const bucket = this.table[index];
 
-        if (index < 0 || index >= buckets.length) {
+        if (index < 0 || index >= bucket.length) {
             throw new Error("Trying to access index out of bounds");
         }
 
@@ -81,7 +81,7 @@ export class HashMap {
         const index = this._hash(key);
         const bucket = this.table[index];
 
-        if (index < 0 || index >= buckets.length) {
+        if (index < 0 || index >= bucket.length) {
             throw new Error("Trying to access index out of bounds");
         }
         
@@ -97,8 +97,8 @@ export class HashMap {
     }
 
     length() {
-        // const buckets = this.table.filter(n => n);
-        // for (let elem of buckets) {
+        // const bucket = this.table.filter(n => n);
+        // for (let elem of bucket) {
         //     this.size++            
         // }
         return this.size;
@@ -110,8 +110,8 @@ export class HashMap {
 
     keys() {
         let arr = [];
-        const buckets = this.table.filter(n => n);
-        for (let elem of buckets) {
+        const bucket = this.table.filter(n => n);
+        for (let elem of bucket) {
             arr.push(elem[0])
         }
         return arr;
@@ -119,8 +119,8 @@ export class HashMap {
 
     values() {
         let arr = [];
-        const buckets = this.table.filter(n => n);
-        for (let elem of buckets) {
+        const bucket = this.table.filter(n => n);
+        for (let elem of bucket) {
             arr.push(elem[1])
         }
         return arr;
