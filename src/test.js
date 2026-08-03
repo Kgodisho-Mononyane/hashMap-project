@@ -51,14 +51,3 @@ console.log(test.values())
 console.log(test.entries())
 test.clear();
 */
-
-
-
-
-
-
-
-
-
-
-

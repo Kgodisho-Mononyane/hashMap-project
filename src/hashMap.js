@@ -27,6 +27,10 @@ export class HashMap {
         const index = this._hash(key);
         const bucket = this.table[index];
 
+        if (index < 0 || index >= buckets.length) {
+            throw new Error("Trying to access index out of bounds");
+        }
+
         if (bucket) {
             const sameKeyItem = bucket.find(item => item[0] === key);
             if (sameKeyItem) {
@@ -47,6 +51,10 @@ export class HashMap {
         const index = this._hash(key);
         const bucket = this.table[index];
 
+        if (index < 0 || index >= buckets.length) {
+            throw new Error("Trying to access index out of bounds");
+        }
+
         if (!bucket) {
             return null;
         } else {
@@ -58,6 +66,10 @@ export class HashMap {
         const index = this._hash(key);
         const bucket = this.table[index];
 
+        if (index < 0 || index >= buckets.length) {
+            throw new Error("Trying to access index out of bounds");
+        }
+
         if (!bucket) {
             return false;
         } else {
@@ -68,6 +80,10 @@ export class HashMap {
     remove(key) {
         const index = this._hash(key);
         const bucket = this.table[index];
+
+        if (index < 0 || index >= buckets.length) {
+            throw new Error("Trying to access index out of bounds");
+        }
         
         if (bucket) {
             const sameKeyItem = bucket.find(item => item[0] === key)
