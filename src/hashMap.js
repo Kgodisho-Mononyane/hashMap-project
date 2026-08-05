@@ -85,6 +85,40 @@ export class HashMap {
 
     remove(key) {
         const index = this._hash(key);
+        const buckets = this.table;
+
+        if (index < 0 || index >= this.table.length) {
+            throw new Error("Trying to access index out of bounds");
+        }
+        
+        if (!buckets[index]) {
+            return false;
+        }
+
+        if (buckets[index].key === key) {
+            if (!buckets[index].next) {
+                //empty the index spot
+                this.table[index] = this.table[index].next;
+                console.log("Empty out the index")
+            } else {
+                this.table[index] = this.table[index].next;
+            }
+            this.size--;
+            return true;
+        }
+
+        while (buckets[index].next) {
+            if (buckets[index].next.key === key) {
+                buckets[index].next = buckets[index].next.next;
+                this.size--;
+                return true;
+            }
+            buckets[index] = buckets[index].next;
+        }
+        return false;
+        
+        /*
+        const index = this._hash(key);
         const bucket = this.table[index];
 
         if (index < 0 || index >= bucket.length) {
@@ -99,7 +133,7 @@ export class HashMap {
             }
         } else {
             return false;
-        }
+        }*/
     }
 
     length() {
