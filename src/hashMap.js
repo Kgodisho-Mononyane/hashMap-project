@@ -53,17 +53,19 @@ export class HashMap {
 
     get(key) {
         const index = this._hash(key);
-        const bucket = this.table[index];
+        let buckets = this.table;
 
-        if (index < 0 || index >= bucket.length) {
-            throw new Error("Trying to access index out of bounds");
+        if (index < 0 || index >= this.table.length) {
+            throw new Error("Trying to access index out of bounds")
         }
 
-        if (!bucket) {
-            return null;
-        } else {
-            return this.table[index][1]
+        while (buckets[index]) {
+            if (buckets[index].key === key) {
+                return buckets[index].value;
+            }
+            buckets[index] = buckets[index].next;
         }
+        return null;
     }
 
     has(key) {
@@ -116,24 +118,6 @@ export class HashMap {
             buckets[index] = buckets[index].next;
         }
         return false;
-        
-        /*
-        const index = this._hash(key);
-        const bucket = this.table[index];
-
-        if (index < 0 || index >= bucket.length) {
-            throw new Error("Trying to access index out of bounds");
-        }
-        
-        if (bucket) {
-            const sameKeyItem = bucket.find(item => item[0] === key)
-            if (sameKeyItem) {
-                bucket.splice(bucket.indexOf(sameKeyItem), 1);
-                return true;
-            }
-        } else {
-            return false;
-        }*/
     }
 
     length() {
