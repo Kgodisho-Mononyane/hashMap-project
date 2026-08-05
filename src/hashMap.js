@@ -120,12 +120,16 @@ export class HashMap {
     }
 
     values() {
-        let arr = [];
-        const bucket = this.table.filter(n => n);
-        for (let elem of bucket) {
-            arr.push(elem[1])
+        let array = [];
+        let buckets = this.table;
+
+        for (let index of buckets) {
+            while (index) {
+                array.push(index.value);
+                index = index.next
+            }
         }
-        return arr;
+        return array;
     }
 
     entries() {
@@ -141,5 +145,3 @@ export class HashMap {
         return array;    
     }
 }
-
-console.log("test")
