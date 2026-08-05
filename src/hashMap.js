@@ -129,14 +129,16 @@ export class HashMap {
     }
 
     entries() {
-        let arr = [];
+        let array = [];
+        let buckets = this.table;
 
-        for (let i = 0; i < this.table.length; i++) {
-            if (this.table[i]) {
-                arr.push(this.table[i])
+        for (let index of buckets) {
+            while (index) {
+                array.push([index.key, index.value])
+                index = index.next;
             }
         }
-        return arr;
+        return array;    
     }
 }
 
