@@ -25,24 +25,33 @@ export class HashMap {
 
     set(key, value) {
         const index = this._hash(key);
-        const bucket = this.table[index];
+        const buckets = this.table;
 
-        if (index < 0 || index >= bucket.length) {
-            throw new Error("Trying to access index out of bounds");
+        if (index < 0 || index >= this.table.length) {
+            throw new Error("Trying to access index out of bounds")
         }
 
-        if (bucket) {
-            const sameKeyItem = bucket.find(item => item[0] === key);
-            if (sameKeyItem) {
-                sameKeyItem[1] = value;
+        if (buckets[index]) {
+            while (buckets[index].next) {
+                if (buckets[index].key === key) {
+                    buckets[index].value = value;
+                    return;
+                }
+                buckets[index] = buckets[index].next;
+            }
+            if (buckets[index].key === key) {
+                buckets[index].value = value;
             } else {
+                buckets[index].next = new HashNode(key,value);
                 this.size++;
-                this.table[index].push([key, value]);
             }
         } else {
-            this.table[index] = [];
-            this.table[index].push([key, value]);
+            this.table[index] = new HashNode(key, value);
             this.size++;
+        }
+
+        if (this.loadFactor * this.capacity < this.size) {
+            this.resize();
         }
     }
     
