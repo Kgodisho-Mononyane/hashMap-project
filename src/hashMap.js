@@ -68,17 +68,19 @@ export class HashMap {
 
     has(key) {
         const index = this._hash(key);
-        const bucket = this.table[index];
+        let buckets = this.table;
 
-        if (index < 0 || index >= bucket.length) {
+        if (index < 0 || index >= this.table.length) {
             throw new Error("Trying to access index out of bounds");
         }
 
-        if (!bucket) {
-            return false;
-        } else {
-            return true;
+        while (buckets[index]) {
+            if (buckets[index].key === key) {
+                return true;
+            }
+            buckets[index] = buckets[index].next;
         }
+        return false;
     }
 
     remove(key) {
