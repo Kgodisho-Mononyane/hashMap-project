@@ -23,10 +23,6 @@ export class HashMap {
         return hashCode;
     }
 
-    testing() {
-        console.log(typeof(this.table[0]))
-    }
-
     set(key, value) {
         const index = this._hash(key);
         const bucket = this.table[index];
@@ -50,6 +46,23 @@ export class HashMap {
         }
     }
     
+    resize() {
+        const newCapacity = this.capacity * 2;
+        let newTable = new Array(newCapacity).fill(null);
+        this.capacity = newCapacity;
+
+        this.table.forEach(node => {
+            while (node) {
+                let newIndex = this._hash(node.key);
+                let next = node.next;
+                node.next = newTable[newIndex];
+                newTable[newIndex] = node;
+                node = next;
+            }
+        });
+
+        this.table = newTable;        
+    }
 
     get(key) {
         const index = this._hash(key);
