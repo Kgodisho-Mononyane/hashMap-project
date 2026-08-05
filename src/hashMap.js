@@ -101,15 +101,13 @@ export class HashMap {
     }
 
     length() {
-        // const bucket = this.table.filter(n => n);
-        // for (let elem of bucket) {
-        //     this.size++            
-        // }
         return this.size;
     }
 
     clear() {
-        this.table = new Array()
+        this.capacity = 16;
+        this.size = 0;
+        this.table = new Array(this.capacity).fill(null);
     }
 
     keys() {
