@@ -5,12 +5,11 @@ class HashNode {
         this.next = null;
     }
 }
-
 export class HashMap {
     constructor() {
         this.capacity = 16;
         this.loadFactor = 0.75;
-        this.table = new Array(this.capacity);
+        this.table = new Array(this.capacity).fill(null);
         this.size = 0;
     }
 
