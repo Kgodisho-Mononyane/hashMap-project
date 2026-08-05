@@ -28,9 +28,6 @@ export class HashMap {
     }
 
     set(key, value) {
-    //pushes new array into established key value pair instead of creating a new one
-    // is [key1, value1, [key2, value2]]
-    //should be [[key1, value 1], [key2, value2]]
         const index = this._hash(key);
         const bucket = this.table[index];
 
