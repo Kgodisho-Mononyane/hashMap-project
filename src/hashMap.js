@@ -111,12 +111,16 @@ export class HashMap {
     }
 
     keys() {
-        let arr = [];
-        const bucket = this.table.filter(n => n);
-        for (let elem of bucket) {
-            arr.push(elem[0])
+        let array = [];
+        let buckets = this.table;
+
+        for (let index of buckets) {
+            while (index) {
+                array.push(index.key);
+                index = index.next;
+            }
         }
-        return arr;
+        return array;
     }
 
     values() {
